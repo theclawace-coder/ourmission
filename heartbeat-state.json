@@ -1,0 +1,26 @@
+{
+  "complete": {
+    "checklist": [
+      {
+        "task": "Set up Convex DB schema + backend functions",
+        "status": "done"
+      },
+      {
+        "task": "Integrate backend with Convex API endpoint",
+        "status": "pending"
+      },
+      {
+        "task": "Set up Graph API for inbox handling",
+        "status": "pending"
+      },
+      {
+        "task": "Build core dashboard components",
+        "status": "pending"
+      },
+      {
+        "task": "Test setup and run through scenarios",
+        "status": "pending"
+      }
+    ]
+  }
+}

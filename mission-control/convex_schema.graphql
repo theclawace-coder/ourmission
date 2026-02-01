@@ -1,0 +1,64 @@
+# Convex Schema for Appointment-Setting System
+
+## Missions
+- **id**: ID!
+- **name**: String!
+- **type**: String!  # E.g., 'Workie HQ', 'Hasky'
+- **status**: String!  # E.g., 'active', 'paused'
+- **created_at**: DateTime!
+
+## Leads
+- **id**: ID!
+- **company**: String!
+- **contact**: String?
+- **email**: String?
+- **phone**: String?
+- **status**: String!  # E.g., 'contacted', 'interested', 'not interested'
+- **mission_id**: ID!  # Link to Missions
+- **created_at**: DateTime!
+
+## Tasks
+- **id**: ID!
+- **mission_id**: ID!  # Link to Missions
+- **lead_id**: ID!  # Link to Leads
+- **assigned_to**: String!  # Agent ID
+- **type**: String!  # E.g., 'email', 'call', 'follow-up'
+- **due_date**: DateTime?
+- **status**: String!  # E.g., 'pending', 'completed'
+
+## Messages (Records)
+- **id**: ID!
+- **mission_id**: ID!
+- **lead_id**: ID!
+- **content**: String!  # Message content
+- **created_at**: DateTime!
+
+## Activities
+- **id**: ID!
+- **task_id**: ID!  # Link to Tasks
+- **agent_id**: String!  # Agent processing this task
+- **content**: String!
+- **timestamp**: DateTime!
+
+# Queries and Mutations
+schema {
+    query: Query
+    mutation: Mutation
+}
+
+# Queries
+type Query {
+    missions: [Missions]!
+    leads: [Leads]!
+    tasks: [Tasks]!
+    messages: [Messages]!
+}
+
+# Mutations
+type Mutation {
+    createMission(name: String!, type: String!): Missions!
+    updateMission(id: ID!, status: String!): Missions!
+    createLead(company: String!, contact: String, email: String, phone: String, mission_id: ID!): Leads!
+    createTask(mission_id: ID!, lead_id: ID!, assigned_to: String!, type: String!): Tasks!
+    sendMessage(mission_id: ID!, lead_id: ID!, content: String!): Messages!
+}
